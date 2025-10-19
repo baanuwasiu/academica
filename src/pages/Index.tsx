@@ -3,13 +3,13 @@ import { Card } from "@/components/ui/card";
 import Navbar from "@/components/Navbar";
 import { 
   GraduationCap, 
-  Users, 
-  FileText, 
-  DollarSign, 
-  BarChart3, 
-  Shield,
   CheckCircle2,
-  Star
+  BarChart3,
+  DollarSign,
+  Shield,
+  Twitter,
+  Facebook,
+  Instagram
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import student1 from "@/assets/student-1.jpg";
@@ -72,21 +72,10 @@ const Index = () => {
               />
             </div>
 
-            {/* Verified Badge */}
-            <div className="inline-flex items-center gap-2 bg-accent rounded-full px-4 py-2 mb-6 animate-fade-in">
-              <Shield className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium text-foreground">Verified Platform</span>
-              <div className="flex gap-0.5">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-primary text-primary" />
-                ))}
-              </div>
-            </div>
-
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-6 leading-tight animate-fade-in">
-              Your Path to Educational{" "}
+              Streamline Your School Operations.{" "}
               <span className="text-primary relative inline-block">
-                Excellence
+                Maximize Performance.
                 <svg 
                   className="absolute -bottom-2 left-0 w-full" 
                   height="8" 
@@ -136,54 +125,51 @@ const Index = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[
-              {
-                icon: Users,
-                title: "Student Management",
-                description: "Register, track, and manage student records with ease. Complete enrollment and profile management."
-              },
-              {
-                icon: DollarSign,
-                title: "Financial Management",
-                description: "Track fees, payments, and generate financial reports. Transparent and organized accounting."
-              },
-              {
-                icon: FileText,
-                title: "Exam & Records",
-                description: "Manage exams, grades, and academic records. Generate report cards and transcripts instantly."
-              },
-              {
-                icon: Users,
-                title: "Staff Management",
-                description: "Handle staff profiles, attendance, and payroll. Complete HR solution for your institution."
-              },
-              {
-                icon: BarChart3,
-                title: "Analytics & Reports",
-                description: "Gain insights with detailed analytics and automated reports for better decision making."
-              },
-              {
-                icon: Shield,
-                title: "Multi-Tenant Security",
-                description: "Each school has its own secure, isolated environment. Your data is protected and private."
-              }
-            ].map((feature, index) => (
-              <Card 
-                key={index}
-                className="p-6 hover:shadow-[var(--shadow-medium)] transition-all duration-300 hover:-translate-y-1 border-2 hover:border-primary/20 bg-card"
-              >
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <feature.icon className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="text-xl font-semibold text-foreground mb-2">
-                  {feature.title}
+          <div className="space-y-8 max-w-5xl mx-auto">
+            {/* Feature Block 1 */}
+            <div className="flex flex-col md:flex-row items-start gap-6 p-8 bg-gradient-to-r from-card to-muted/50 rounded-2xl border-2 border-primary/10 hover:border-primary/30 transition-all duration-300 hover:shadow-[var(--shadow-medium)] hover:-translate-x-2">
+              <div className="flex-shrink-0 w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center">
+                <BarChart3 className="w-8 h-8 text-primary" />
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold text-foreground mb-3">
+                  Seamless Result Processing & Aggregation
                 </h3>
-                <p className="text-muted-foreground">
-                  {feature.description}
+                <p className="text-muted-foreground text-lg">
+                  Instantly process term results, calculate cumulative aggregates, and generate error-free report cards, reducing administrative time.
                 </p>
-              </Card>
-            ))}
+              </div>
+            </div>
+
+            {/* Feature Block 2 */}
+            <div className="flex flex-col md:flex-row items-start gap-6 p-8 bg-gradient-to-r from-muted/50 to-card rounded-2xl border-2 border-primary/10 hover:border-primary/30 transition-all duration-300 hover:shadow-[var(--shadow-medium)] hover:translate-x-2">
+              <div className="flex-shrink-0 w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center">
+                <DollarSign className="w-8 h-8 text-primary" />
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold text-foreground mb-3">
+                  Usage-Based Billing & Payment Tracking
+                </h3>
+                <p className="text-muted-foreground text-lg">
+                  Manage tuition, track all fees, and automate ledger creation. Our unique usage-based billing ensures cost is tied directly to value.
+                </p>
+              </div>
+            </div>
+
+            {/* Feature Block 3 */}
+            <div className="flex flex-col md:flex-row items-start gap-6 p-8 bg-gradient-to-r from-card to-muted/50 rounded-2xl border-2 border-primary/10 hover:border-primary/30 transition-all duration-300 hover:shadow-[var(--shadow-medium)] hover:-translate-x-2">
+              <div className="flex-shrink-0 w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center">
+                <Shield className="w-8 h-8 text-primary" />
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold text-foreground mb-3">
+                  Secure, Role-Based Access (Multi-Tenant)
+                </h3>
+                <p className="text-muted-foreground text-lg">
+                  Provide tailored access for Administrators, Teachers, Bursars, and Parents. Each school's data is isolated and secured in its own private environment.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -260,9 +246,60 @@ const Index = () => {
       </section>
 
       {/* Footer */}
-      <footer className="py-8 px-4 border-t border-border">
-        <div className="container mx-auto max-w-7xl text-center text-muted-foreground">
-          <p>&copy; 2024 Academica. All rights reserved. Built for Nigerian Schools.</p>
+      <footer className="py-12 px-4 border-t border-border bg-muted/30">
+        <div className="container mx-auto max-w-7xl">
+          <div className="grid md:grid-cols-4 gap-8 mb-8">
+            {/* Company Info */}
+            <div className="md:col-span-2">
+              <h3 className="text-2xl font-bold text-foreground mb-4">Academica</h3>
+              <p className="text-muted-foreground mb-4">
+                Comprehensive school management solution built specifically for Nigerian educational institutions.
+              </p>
+              <div className="space-y-2 text-sm text-muted-foreground">
+                <p>12 Lagos Road, Surulere, Lagos, Nigeria</p>
+                <p>Email: hello@academica.com</p>
+              </div>
+            </div>
+
+            {/* Quick Links */}
+            <div>
+              <h4 className="font-semibold text-foreground mb-4">Quick Links</h4>
+              <ul className="space-y-2 text-muted-foreground">
+                <li><a href="#features" className="hover:text-primary transition-colors">Features</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">Pricing</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">Support</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">FAQ</a></li>
+              </ul>
+            </div>
+
+            {/* Company */}
+            <div>
+              <h4 className="font-semibold text-foreground mb-4">Company</h4>
+              <ul className="space-y-2 text-muted-foreground">
+                <li><a href="#about" className="hover:text-primary transition-colors">About Us</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">Terms of Service</a></li>
+                <li><a href="#" className="hover:text-primary transition-colors">Privacy Policy</a></li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Social Media & Copyright */}
+          <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-muted-foreground text-sm text-center md:text-left">
+              &copy; {new Date().getFullYear()} Academica. All rights reserved. Built for Nigerian Schools by STG Integrated.
+            </p>
+            <div className="flex gap-4">
+              <a href="#" className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors" aria-label="Twitter">
+                <Twitter className="w-5 h-5 text-primary" />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors" aria-label="Facebook">
+                <Facebook className="w-5 h-5 text-primary" />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center hover:bg-primary/20 transition-colors" aria-label="Instagram">
+                <Instagram className="w-5 h-5 text-primary" />
+              </a>
+            </div>
+          </div>
         </div>
       </footer>
     </div>
