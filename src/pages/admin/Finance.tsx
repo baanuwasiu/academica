@@ -1,8 +1,14 @@
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { DollarSign, Plus } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Plus } from "lucide-react";
+import { InvoiceList } from "@/components/finance/InvoiceList";
+import { PaymentLedger } from "@/components/finance/PaymentLedger";
+import { InvoiceFormDialog } from "@/components/finance/InvoiceFormDialog";
 
 const Finance = () => {
+  const [isInvoiceDialogOpen, setIsInvoiceDialogOpen] = useState(false);
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -10,26 +16,28 @@ const Finance = () => {
           <h2 className="text-3xl font-bold text-foreground">Finance Management</h2>
           <p className="text-muted-foreground mt-1">Track fees, payments, expenses, and generate reports</p>
         </div>
-        <Button variant="hero" className="gap-2">
+        <Button variant="hero" className="gap-2" onClick={() => setIsInvoiceDialogOpen(true)}>
           <Plus className="w-4 h-4" />
-          Record Payment
+          Generate Invoice
         </Button>
       </div>
 
-      <Card className="border-2">
-        <CardHeader />
-        <CardContent>
-          <div className="text-center py-12">
-            <DollarSign className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-foreground mb-2">
-              Finance Module Coming Soon
-            </h3>
-            <p className="text-muted-foreground">
-              Fee management, payment tracking, expense records, and financial reports in Phase 2
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+      <Tabs defaultValue="invoices" className="space-y-6">
+        <TabsList className="grid w-full max-w-md grid-cols-2">
+          <TabsTrigger value="invoices">Invoices</TabsTrigger>
+          <TabsTrigger value="ledger">Payment Ledger</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="invoices" className="space-y-6">
+          <InvoiceList />
+        </TabsContent>
+
+        <TabsContent value="ledger" className="space-y-6">
+          <PaymentLedger />
+        </TabsContent>
+      </Tabs>
+
+      <InvoiceFormDialog open={isInvoiceDialogOpen} onOpenChange={setIsInvoiceDialogOpen} />
     </div>
   );
 };
