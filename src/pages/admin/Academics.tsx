@@ -1,35 +1,56 @@
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { GraduationCap, Plus } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { BookOpen, Users, Link2 } from "lucide-react";
+import { ClassManagementTab } from "@/components/academics/ClassManagementTab";
+import { SubjectManagementTab } from "@/components/academics/SubjectManagementTab";
+import { SubjectAssignmentTab } from "@/components/academics/SubjectAssignmentTab";
 
 const Academics = () => {
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-3xl font-bold text-foreground">Academics Management</h2>
-          <p className="text-muted-foreground mt-1">Manage classes, subjects, exams, and results</p>
-        </div>
-        <Button variant="hero" className="gap-2">
-          <Plus className="w-4 h-4" />
-          Create Class
-        </Button>
+      <div>
+        <h2 className="text-3xl font-bold text-foreground">Academic Management</h2>
+        <p className="text-muted-foreground mt-1">
+          Manage classes, subjects, and curriculum assignments
+        </p>
       </div>
 
-      <Card className="border-2">
-        <CardHeader />
-        <CardContent>
-          <div className="text-center py-12">
-            <GraduationCap className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-foreground mb-2">
-              Academics Module Coming Soon
-            </h3>
-            <p className="text-muted-foreground">
-              Class management, exam scheduling, result processing, and more features in Phase 2
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+      <Tabs defaultValue="classes" className="space-y-6">
+        <TabsList className="grid w-full grid-cols-3 bg-primary/10">
+          <TabsTrigger
+            value="classes"
+            className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+          >
+            <Users className="w-4 h-4" />
+            Classes
+          </TabsTrigger>
+          <TabsTrigger
+            value="subjects"
+            className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+          >
+            <BookOpen className="w-4 h-4" />
+            Subjects
+          </TabsTrigger>
+          <TabsTrigger
+            value="assignment"
+            className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+          >
+            <Link2 className="w-4 h-4" />
+            Subject Assignment
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="classes">
+          <ClassManagementTab />
+        </TabsContent>
+
+        <TabsContent value="subjects">
+          <SubjectManagementTab />
+        </TabsContent>
+
+        <TabsContent value="assignment">
+          <SubjectAssignmentTab />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 };
