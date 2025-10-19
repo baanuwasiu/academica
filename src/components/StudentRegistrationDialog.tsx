@@ -134,20 +134,20 @@ export function StudentRegistrationDialog({
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <Tabs value={activeTab} onValueChange={setActiveTab}>
-              <TabsList className="grid w-full grid-cols-4">
-                <TabsTrigger value="personal" className="gap-2">
+              <TabsList className="grid w-full grid-cols-4 bg-primary/10">
+                <TabsTrigger value="personal" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                   <User className="w-4 h-4" />
                   <span className="hidden sm:inline">Personal</span>
                 </TabsTrigger>
-                <TabsTrigger value="contact" className="gap-2">
+                <TabsTrigger value="contact" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                   <User className="w-4 h-4" />
                   <span className="hidden sm:inline">Contact</span>
                 </TabsTrigger>
-                <TabsTrigger value="academic" className="gap-2">
+                <TabsTrigger value="academic" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                   <BookOpen className="w-4 h-4" />
                   <span className="hidden sm:inline">Academic</span>
                 </TabsTrigger>
-                <TabsTrigger value="financial" className="gap-2">
+                <TabsTrigger value="financial" className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                   <Wallet className="w-4 h-4" />
                   <span className="hidden sm:inline">Financial</span>
                 </TabsTrigger>
