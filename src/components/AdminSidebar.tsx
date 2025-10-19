@@ -2,6 +2,7 @@ import {
   LayoutDashboard, 
   Users, 
   GraduationCap, 
+  ClipboardList,
   DollarSign, 
   UserCog,
   LogOut
@@ -25,6 +26,7 @@ const menuItems = [
   { title: "Dashboard", url: "/admin", icon: LayoutDashboard },
   { title: "Students", url: "/admin/students", icon: Users },
   { title: "Academics", url: "/admin/academics", icon: GraduationCap },
+  { title: "Results", url: "/admin/results", icon: ClipboardList },
   { title: "Finance", url: "/admin/finance", icon: DollarSign },
   { title: "Users & Roles", url: "/admin/users", icon: UserCog },
 ];
