@@ -2,12 +2,19 @@ import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { ResultEntryGrid } from "@/components/results/ResultEntryGrid";
-import { ClipboardList } from "lucide-react";
+import { PaymentModal } from "@/components/results/PaymentModal";
+import { ClipboardList, CreditCard, CheckCircle, Zap } from "lucide-react";
+import { toast } from "sonner";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 const Results = () => {
   const [selectedClass, setSelectedClass] = useState<string>("");
   const [selectedTerm, setSelectedTerm] = useState<string>("");
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [isProcessed, setIsProcessed] = useState(false);
 
   // Mock data for classes
   const classes = [
@@ -25,6 +32,19 @@ const Results = () => {
     { id: "2", name: "Second Term 2024/2025" },
     { id: "3", name: "Third Term 2024/2025" },
   ];
+
+  const studentCount = 50; // Mock student count
+
+  const handleProcessResults = () => {
+    setShowPaymentModal(true);
+  };
+
+  const handlePaymentSuccess = () => {
+    setIsProcessed(true);
+    toast.success("Payment Successful!", {
+      description: "Results have been processed and ledger generated successfully.",
+    });
+  };
 
   return (
     <div className="space-y-6">
@@ -83,12 +103,72 @@ const Results = () => {
       </Card>
 
       {selectedClass && selectedTerm && (
-        <ResultEntryGrid 
-          classId={selectedClass} 
-          termId={selectedTerm}
-          className={classes.find(c => c.id === selectedClass)?.name || ""}
-          term={terms.find(t => t.id === selectedTerm)?.name || ""}
-        />
+        <>
+          {isProcessed && (
+            <Alert className="bg-primary/10 border-primary">
+              <CheckCircle className="h-4 w-4 text-primary" />
+              <AlertDescription className="text-primary">
+                <strong>Results Processed Successfully!</strong> Results have been aggregated, grades calculated, and ledger generated for {studentCount} students.
+              </AlertDescription>
+            </Alert>
+          )}
+
+          <ResultEntryGrid 
+            classId={selectedClass} 
+            termId={selectedTerm}
+            className={classes.find(c => c.id === selectedClass)?.name || ""}
+            term={terms.find(t => t.id === selectedTerm)?.name || ""}
+          />
+
+          <Card className="border-primary/20 shadow-lg">
+            <CardHeader className="bg-gradient-to-r from-primary/10 to-primary/5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="flex items-center gap-2">
+                    <Zap className="h-5 w-5 text-primary" />
+                    Ready to Process Results?
+                  </CardTitle>
+                  <CardDescription className="mt-1">
+                    Generate comprehensive results and ledger for all students
+                  </CardDescription>
+                </div>
+                <Badge variant="secondary" className="text-lg px-4 py-2">
+                  {studentCount} Students
+                </Badge>
+              </div>
+            </CardHeader>
+            <CardContent className="pt-6">
+              <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+                <div className="space-y-1">
+                  <p className="text-sm text-muted-foreground">
+                    This will process all entered scores, calculate grades, generate report cards, and update the student ledger.
+                  </p>
+                  <p className="text-sm font-medium text-primary">
+                    Processing fee: ₦150 per student
+                  </p>
+                </div>
+                <Button
+                  size="lg"
+                  onClick={handleProcessResults}
+                  disabled={isProcessed}
+                  className="w-full sm:w-auto shadow-lg hover:shadow-xl transition-shadow"
+                >
+                  <CreditCard className="w-5 h-5 mr-2" />
+                  {isProcessed ? "Already Processed" : "Process Results & Generate Ledger"}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          <PaymentModal
+            open={showPaymentModal}
+            onOpenChange={setShowPaymentModal}
+            studentCount={studentCount}
+            className={classes.find(c => c.id === selectedClass)?.name || ""}
+            term={terms.find(t => t.id === selectedTerm)?.name || ""}
+            onPaymentSuccess={handlePaymentSuccess}
+          />
+        </>
       )}
     </div>
   );
