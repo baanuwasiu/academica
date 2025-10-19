@@ -25,11 +25,7 @@ const ParentLogin = () => {
 
     // Mock successful login
     toast.success("Login successful! Welcome back.");
-    
-    // Simulate navigation to parent dashboard
-    setTimeout(() => {
-      toast.info("Parent portal coming soon in Phase 2!");
-    }, 1500);
+    navigate("/parent/dashboard");
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {

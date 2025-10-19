@@ -15,6 +15,10 @@ import Academics from "./pages/admin/Academics";
 import Results from "./pages/admin/Results";
 import Finance from "./pages/admin/Finance";
 import Users from "./pages/admin/Users";
+import { ParentLayout } from "./layouts/ParentLayout";
+import ParentDashboard from "./pages/parent/Dashboard";
+import ParentResults from "./pages/parent/Results";
+import ParentCommunication from "./pages/parent/Communication";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -40,6 +44,13 @@ const App = () => (
             <Route path="results" element={<Results />} />
             <Route path="finance" element={<Finance />} />
             <Route path="users" element={<Users />} />
+          </Route>
+
+          {/* Parent Routes */}
+          <Route path="/parent" element={<ParentLayout />}>
+            <Route path="dashboard" element={<ParentDashboard />} />
+            <Route path="results" element={<ParentResults />} />
+            <Route path="communication" element={<ParentCommunication />} />
           </Route>
 
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
