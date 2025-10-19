@@ -47,12 +47,12 @@ export function AdminSidebar() {
       className={`${open ? "w-64" : "w-16"} relative overflow-hidden`} 
       collapsible="icon"
       style={{
-        background: `linear-gradient(135deg, #f8f9fa 0%, #e8f4f8 100%)`,
+        background: `linear-gradient(135deg, #fdfcfb 0%, #f5f3f0 100%)`,
       }}
     >
       {/* Educational Background Pattern */}
       <div 
-        className="absolute inset-0 opacity-[0.08] pointer-events-none"
+        className="absolute inset-0 opacity-[0.05] pointer-events-none"
         style={{
           backgroundImage: `url(${educationalBg})`,
           backgroundSize: 'cover',
@@ -63,7 +63,7 @@ export function AdminSidebar() {
 
       <SidebarContent className="relative z-10">
         <SidebarGroup>
-          <SidebarGroupLabel className={`${open ? "" : "sr-only"} text-slate-600 font-semibold`}>
+          <SidebarGroupLabel className={`${open ? "" : "sr-only"} text-slate-700 font-bold text-sm uppercase tracking-wide`}>
             Navigation
           </SidebarGroupLabel>
           <SidebarGroupContent>
@@ -76,8 +76,8 @@ export function AdminSidebar() {
                       end={item.url === "/admin"}
                       className={({ isActive }) =>
                         isActive
-                          ? "bg-primary/10 text-black font-semibold border-l-4 border-primary shadow-sm"
-                          : "text-slate-700 hover:bg-slate-100 hover:text-black transition-all duration-200"
+                          ? "bg-primary/15 text-black font-bold border-l-4 border-primary shadow-md"
+                          : "text-slate-800 font-medium hover:bg-slate-200/60 hover:text-black transition-all duration-200"
                       }
                     >
                       <item.icon className="h-5 w-5" />
@@ -94,11 +94,11 @@ export function AdminSidebar() {
         <div className="mt-auto p-4">
           <Button
             variant="outline"
-            className={`w-full justify-start gap-2 bg-white/60 border-slate-200 text-slate-700 hover:bg-red-50 hover:text-red-600 hover:border-red-300 transition-all duration-200 ${!open && 'px-2'}`}
+            className={`w-full justify-start gap-2 bg-white/80 border-slate-300 text-slate-800 font-medium hover:bg-red-50 hover:text-red-600 hover:border-red-300 transition-all duration-200 shadow-sm ${!open && 'px-2'}`}
             onClick={handleLogout}
           >
             <LogOut className="h-5 w-5" />
-            {open && <span className="font-medium">Logout</span>}
+            {open && <span className="font-semibold">Logout</span>}
           </Button>
         </div>
       </SidebarContent>
