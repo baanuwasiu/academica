@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import educationalBg from "@/assets/educational-bg.jpg";
 
 const menuItems = [
   { title: "Dashboard", url: "/admin", icon: LayoutDashboard },
@@ -42,10 +43,27 @@ export function AdminSidebar() {
   };
 
   return (
-    <Sidebar className={open ? "w-64" : "w-16"} collapsible="icon">
-      <SidebarContent>
+    <Sidebar 
+      className={`${open ? "w-64" : "w-16"} relative overflow-hidden`} 
+      collapsible="icon"
+      style={{
+        background: `linear-gradient(135deg, #f8f9fa 0%, #e8f4f8 100%)`,
+      }}
+    >
+      {/* Educational Background Pattern */}
+      <div 
+        className="absolute inset-0 opacity-[0.08] pointer-events-none"
+        style={{
+          backgroundImage: `url(${educationalBg})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+        }}
+      />
+
+      <SidebarContent className="relative z-10">
         <SidebarGroup>
-          <SidebarGroupLabel className={open ? "" : "sr-only"}>
+          <SidebarGroupLabel className={`${open ? "" : "sr-only"} text-slate-600 font-semibold`}>
             Navigation
           </SidebarGroupLabel>
           <SidebarGroupContent>
@@ -58,8 +76,8 @@ export function AdminSidebar() {
                       end={item.url === "/admin"}
                       className={({ isActive }) =>
                         isActive
-                          ? "bg-primary text-primary-foreground font-medium"
-                          : "hover:bg-accent hover:text-accent-foreground"
+                          ? "bg-primary/10 text-black font-semibold border-l-4 border-primary shadow-sm"
+                          : "text-slate-700 hover:bg-slate-100 hover:text-black transition-all duration-200"
                       }
                     >
                       <item.icon className="h-5 w-5" />
@@ -76,11 +94,11 @@ export function AdminSidebar() {
         <div className="mt-auto p-4">
           <Button
             variant="outline"
-            className="w-full justify-start gap-2"
+            className={`w-full justify-start gap-2 bg-white/60 border-slate-200 text-slate-700 hover:bg-red-50 hover:text-red-600 hover:border-red-300 transition-all duration-200 ${!open && 'px-2'}`}
             onClick={handleLogout}
           >
             <LogOut className="h-5 w-5" />
-            {open && <span>Logout</span>}
+            {open && <span className="font-medium">Logout</span>}
           </Button>
         </div>
       </SidebarContent>
