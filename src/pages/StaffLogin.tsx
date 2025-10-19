@@ -26,10 +26,10 @@ const StaffLogin = () => {
     // Mock successful login
     toast.success("Login successful! Welcome back.");
     
-    // Simulate navigation to staff dashboard
+    // Navigate to admin dashboard
     setTimeout(() => {
-      toast.info("Staff dashboard coming soon in Phase 2!");
-    }, 1500);
+      navigate("/admin");
+    }, 1000);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
