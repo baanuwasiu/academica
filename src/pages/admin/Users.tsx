@@ -1,8 +1,28 @@
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { UserCog, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
+import { UserList } from "@/components/users/UserList";
+import { RoleAssignmentDialog } from "@/components/users/RoleAssignmentDialog";
+
+interface User {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  role: "Admin" | "Teacher" | "Bursar" | "HR" | "Principal";
+  department: string;
+  status: "Active" | "Inactive";
+}
 
 const Users = () => {
+  const [selectedUser, setSelectedUser] = useState<User | null>(null);
+  const [dialogOpen, setDialogOpen] = useState(false);
+
+  const handleEditRole = (user: User) => {
+    setSelectedUser(user);
+    setDialogOpen(true);
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -16,20 +36,13 @@ const Users = () => {
         </Button>
       </div>
 
-      <Card className="border-2">
-        <CardHeader />
-        <CardContent>
-          <div className="text-center py-12">
-            <UserCog className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-lg font-semibold text-foreground mb-2">
-              User Management Coming Soon
-            </h3>
-            <p className="text-muted-foreground">
-              Staff profiles, role-based permissions, and access control features in Phase 2
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+      <UserList onEditRole={handleEditRole} />
+
+      <RoleAssignmentDialog
+        user={selectedUser}
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+      />
     </div>
   );
 };
