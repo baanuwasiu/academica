@@ -12,6 +12,7 @@ import { AdminLayout } from "./layouts/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard";
 import Students from "./pages/admin/Students";
 import Academics from "./pages/admin/Academics";
+import Results from "./pages/admin/Results";
 import Finance from "./pages/admin/Finance";
 import Users from "./pages/admin/Users";
 import NotFound from "./pages/NotFound";
@@ -36,6 +37,7 @@ const App = () => (
             <Route index element={<Dashboard />} />
             <Route path="students" element={<Students />} />
             <Route path="academics" element={<Academics />} />
+            <Route path="results" element={<Results />} />
             <Route path="finance" element={<Finance />} />
             <Route path="users" element={<Users />} />
           </Route>
