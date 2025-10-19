@@ -57,7 +57,7 @@ export function AdminSidebar() {
                       className={({ isActive }) =>
                         isActive
                           ? "bg-primary text-primary-foreground font-medium"
-                          : "text-foreground hover:bg-accent hover:text-accent-foreground"
+                          : "hover:bg-accent hover:text-accent-foreground"
                       }
                     >
                       <item.icon className="h-5 w-5" />
@@ -74,7 +74,7 @@ export function AdminSidebar() {
         <div className="mt-auto p-4">
           <Button
             variant="outline"
-            className="w-full justify-start gap-2 text-foreground hover:text-foreground"
+            className="w-full justify-start gap-2"
             onClick={handleLogout}
           >
             <LogOut className="h-5 w-5" />
