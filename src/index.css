@@ -47,20 +47,13 @@ All colors MUST be HSL.
     --shadow-medium: 0 10px 15px -3px hsl(222 47% 11% / 0.1), 0 4px 6px -2px hsl(222 47% 11% / 0.05);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
-    --sidebar-background: 222 47% 11%;
-
-    --sidebar-foreground: 0 0% 98%;
-
+    --sidebar-background: 30 30% 98%;
+    --sidebar-foreground: 222 47% 11%;
     --sidebar-primary: 24 95% 53%;
-
     --sidebar-primary-foreground: 0 0% 100%;
-
-    --sidebar-accent: 217 33% 17%;
-
-    --sidebar-accent-foreground: 0 0% 98%;
-
-    --sidebar-border: 217 33% 17%;
-
+    --sidebar-accent: 24 95% 95%;
+    --sidebar-accent-foreground: 24 95% 40%;
+    --sidebar-border: 214 32% 91%;
     --sidebar-ring: 24 95% 53%;
   }
 
