@@ -70,8 +70,8 @@ export function AdminSidebar() {
                       className={({ isActive }) =>
                         `flex items-center gap-3 rounded-md px-3 py-2 transition-colors duration-200 ${
                           isActive
-                            ? "!bg-primary !text-primary-foreground font-semibold shadow-sm"
-                            : "!text-foreground hover:!bg-primary/10 hover:!text-primary"
+                            ? "!bg-sidebar-accent !text-sidebar-accent-foreground font-semibold shadow-sm ring-1 ring-sidebar-border"
+                            : "!text-sidebar-foreground hover:!bg-sidebar-accent hover:!text-sidebar-accent-foreground"
                         }`
                       }
                     >
