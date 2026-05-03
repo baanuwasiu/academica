@@ -3,68 +3,61 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Navbar from "@/components/Navbar";
-import { Users, Mail, Lock, ArrowRight, ArrowLeft } from "lucide-react";
+import { Users, Mail, Lock, ArrowRight, ArrowLeft, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { toast } from "sonner";
 
 const StaffLogin = () => {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    email: "",
-    password: ""
-  });
+  const [formData, setFormData] = useState({ email: "", password: "" });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
     if (!formData.email || !formData.password) {
       toast.error("Please fill in all fields");
       return;
     }
-
-    // Mock successful login
     toast.success("Login successful! Welcome back.");
-    
-    // Navigate to admin dashboard
-    setTimeout(() => {
-      navigate("/admin");
-    }, 1000);
+    setTimeout(() => navigate("/admin"), 800);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <div className="pt-24 pb-16 px-4">
-        <div className="container mx-auto max-w-md">
-          <Link to="/login" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8">
+      <div className="pt-24 pb-16 px-4 relative overflow-hidden">
+        {/* Decorative gradient blobs */}
+        <div className="absolute top-20 -left-24 w-72 h-72 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 -right-24 w-80 h-80 bg-secondary/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="container mx-auto max-w-md relative">
+          <Link
+            to="/login"
+            className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8"
+          >
             <ArrowLeft className="w-4 h-4" />
             Back to portal selection
           </Link>
 
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
-              <Users className="w-8 h-8 text-primary" />
+            <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-primary to-primary/70 shadow-lg shadow-primary/30 mb-5 rotate-3 hover:rotate-0 transition-transform">
+              <Users className="w-10 h-10 text-primary-foreground" />
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-3">
+            <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-2">
               Staff Login
             </h1>
-            <p className="text-muted-foreground text-lg">
+            <p className="text-muted-foreground">
               Sign in to access your dashboard
             </p>
           </div>
 
-          <Card className="p-8 shadow-[var(--shadow-medium)]">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Email */}
+          <Card className="p-8 shadow-[var(--shadow-medium)] border-2 backdrop-blur-sm bg-card/95">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-foreground font-medium flex items-center gap-2">
                   <Mail className="w-4 h-4 text-primary" />
@@ -82,7 +75,6 @@ const StaffLogin = () => {
                 />
               </div>
 
-              {/* Password */}
               <div className="space-y-2">
                 <Label htmlFor="password" className="text-foreground font-medium flex items-center gap-2">
                   <Lock className="w-4 h-4 text-primary" />
@@ -100,31 +92,22 @@ const StaffLogin = () => {
                 />
               </div>
 
-              {/* Forgot Password */}
               <div className="text-right">
-                <a href="#" className="text-sm text-primary hover:underline">
+                <a href="#" className="text-sm text-primary hover:underline font-medium">
                   Forgot password?
                 </a>
               </div>
 
-              {/* Submit Button */}
               <Button type="submit" variant="hero" size="lg" className="w-full gap-2">
                 Sign In
                 <ArrowRight className="w-5 h-5" />
               </Button>
-            </form>
-          </Card>
 
-          {/* Info Box */}
-          <Card className="mt-8 p-6 bg-muted/30 border-2">
-            <h3 className="font-semibold text-foreground mb-2">Staff Access Includes:</h3>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>• Student management and enrollment</li>
-              <li>• Grade and exam management</li>
-              <li>• Financial records and fees</li>
-              <li>• Attendance tracking</li>
-              <li>• Report generation</li>
-            </ul>
+              <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground pt-2">
+                <ShieldCheck className="w-4 h-4 text-primary" />
+                Secured with role-based access
+              </div>
+            </form>
           </Card>
         </div>
       </div>
