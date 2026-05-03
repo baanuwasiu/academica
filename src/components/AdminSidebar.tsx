@@ -43,27 +43,20 @@ export function AdminSidebar() {
   };
 
   return (
-    <Sidebar 
-      className={`${open ? "w-64" : "w-16"} relative overflow-hidden`} 
-      collapsible="icon"
-      style={{
-        background: `linear-gradient(135deg, #fdfcfb 0%, #f5f3f0 100%)`,
-      }}
-    >
-      {/* Educational Background Pattern */}
-      <div 
-        className="absolute inset-0 opacity-[0.05] pointer-events-none"
-        style={{
-          backgroundImage: `url(${educationalBg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
-        }}
-      />
+    <Sidebar collapsible="icon">
+      <SidebarContent className="relative bg-sidebar text-sidebar-foreground border-r border-sidebar-border flex flex-col">
+        {/* Subtle educational background */}
+        <div
+          className="absolute inset-0 opacity-[0.04] pointer-events-none"
+          style={{
+            backgroundImage: `url(${educationalBg})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        />
 
-      <SidebarContent className="relative z-10">
-        <SidebarGroup>
-          <SidebarGroupLabel className={`${open ? "" : "sr-only"} text-slate-700 font-bold text-sm uppercase tracking-wide`}>
+        <SidebarGroup className="relative z-10 flex-1">
+          <SidebarGroupLabel className={`${open ? "" : "sr-only"} text-sidebar-foreground/60 font-semibold text-xs uppercase tracking-wider`}>
             Navigation
           </SidebarGroupLabel>
           <SidebarGroupContent>
@@ -75,9 +68,11 @@ export function AdminSidebar() {
                       to={item.url}
                       end={item.url === "/admin"}
                       className={({ isActive }) =>
-                        isActive
-                          ? "bg-primary/15 text-black font-bold border-l-4 border-primary shadow-md"
-                          : "text-slate-800 font-medium hover:bg-slate-200/60 hover:text-black transition-all duration-200"
+                        `flex items-center gap-3 rounded-md transition-colors duration-200 ${
+                          isActive
+                            ? "bg-primary text-primary-foreground font-semibold shadow-sm"
+                            : "text-sidebar-foreground hover:bg-primary/10 hover:text-primary"
+                        }`
                       }
                     >
                       <item.icon className="h-5 w-5" />
@@ -90,15 +85,15 @@ export function AdminSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        {/* Logout Button */}
-        <div className="mt-auto p-4">
+        {/* Logout */}
+        <div className="relative z-10 p-3 border-t border-sidebar-border">
           <Button
             variant="outline"
-            className={`w-full justify-start gap-2 bg-white/80 border-slate-300 text-slate-800 font-medium hover:bg-red-50 hover:text-red-600 hover:border-red-300 transition-all duration-200 shadow-sm ${!open && 'px-2'}`}
+            className={`w-full justify-start gap-2 bg-transparent border-sidebar-border text-sidebar-foreground hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 ${!open && "px-2"}`}
             onClick={handleLogout}
           >
             <LogOut className="h-5 w-5" />
-            {open && <span className="font-semibold">Logout</span>}
+            {open && <span className="font-medium">Logout</span>}
           </Button>
         </div>
       </SidebarContent>
