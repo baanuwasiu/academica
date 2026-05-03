@@ -68,15 +68,15 @@ export function AdminSidebar() {
                       to={item.url}
                       end={item.url === "/admin"}
                       className={({ isActive }) =>
-                        `flex items-center gap-3 rounded-md transition-colors duration-200 ${
+                        `flex items-center gap-3 rounded-md px-3 py-2 transition-colors duration-200 ${
                           isActive
-                            ? "bg-primary text-primary-foreground font-semibold shadow-sm"
-                            : "text-sidebar-foreground hover:bg-primary/10 hover:text-primary"
+                            ? "!bg-primary !text-primary-foreground font-semibold shadow-sm"
+                            : "!text-foreground hover:!bg-primary/10 hover:!text-primary"
                         }`
                       }
                     >
-                      <item.icon className="h-5 w-5" />
-                      <span>{item.title}</span>
+                      <item.icon className="h-5 w-5 shrink-0" />
+                      <span className="font-medium">{item.title}</span>
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
