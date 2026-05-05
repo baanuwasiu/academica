@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Plus, Search, Filter } from "lucide-react";
+import { Plus, Search, Filter, Pencil, Power, MoreHorizontal } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -19,95 +19,72 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { StudentRegistrationDialog } from "@/components/StudentRegistrationDialog";
+import {
+  StudentEditDialog,
+  type StudentRecord,
+} from "@/components/StudentEditDialog";
+import { toast } from "@/hooks/use-toast";
 
-// Mock student data
-const mockStudents = [
-  {
-    id: "STU001",
-    name: "Adebayo Johnson",
-    class: "Basic 1",
-    status: "Active",
-    admissionNo: "ADM/2024/001",
-    gender: "Male",
-  },
-  {
-    id: "STU002",
-    name: "Chioma Okafor",
-    class: "Basic 2",
-    status: "Active",
-    admissionNo: "ADM/2024/002",
-    gender: "Female",
-  },
-  {
-    id: "STU003",
-    name: "Ibrahim Musa",
-    class: "Basic 1",
-    status: "Active",
-    admissionNo: "ADM/2024/003",
-    gender: "Male",
-  },
-  {
-    id: "STU004",
-    name: "Blessing Eze",
-    class: "Basic 3",
-    status: "Inactive",
-    admissionNo: "ADM/2024/004",
-    gender: "Female",
-  },
-  {
-    id: "STU005",
-    name: "Oluwaseun Adeyemi",
-    class: "Basic 2",
-    status: "Active",
-    admissionNo: "ADM/2024/005",
-    gender: "Male",
-  },
-  {
-    id: "STU006",
-    name: "Fatima Abubakar",
-    class: "Basic 1",
-    status: "Active",
-    admissionNo: "ADM/2024/006",
-    gender: "Female",
-  },
+const initialStudents: StudentRecord[] = [
+  { id: "STU001", name: "Adebayo Johnson", class: "Basic 1", status: "Active", admissionNo: "ADM/2024/001", gender: "Male" },
+  { id: "STU002", name: "Chioma Okafor", class: "Basic 2", status: "Active", admissionNo: "ADM/2024/002", gender: "Female" },
+  { id: "STU003", name: "Ibrahim Musa", class: "Basic 1", status: "Active", admissionNo: "ADM/2024/003", gender: "Male" },
+  { id: "STU004", name: "Blessing Eze", class: "Basic 3", status: "Inactive", admissionNo: "ADM/2024/004", gender: "Female" },
+  { id: "STU005", name: "Oluwaseun Adeyemi", class: "Basic 2", status: "Active", admissionNo: "ADM/2024/005", gender: "Male" },
+  { id: "STU006", name: "Fatima Abubakar", class: "Basic 1", status: "Active", admissionNo: "ADM/2024/006", gender: "Female" },
 ];
 
 const Students = () => {
+  const [students, setStudents] = useState<StudentRecord[]>(initialStudents);
   const [searchQuery, setSearchQuery] = useState("");
   const [classFilter, setClassFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [editTarget, setEditTarget] = useState<StudentRecord | null>(null);
 
-  const filteredStudents = mockStudents.filter((student) => {
+  const filteredStudents = students.filter((student) => {
     const matchesSearch =
       student.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       student.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
       student.admissionNo.toLowerCase().includes(searchQuery.toLowerCase());
-
     const matchesClass = classFilter === "all" || student.class === classFilter;
-    const matchesStatus =
-      statusFilter === "all" || student.status === statusFilter;
-
+    const matchesStatus = statusFilter === "all" || student.status === statusFilter;
     return matchesSearch && matchesClass && matchesStatus;
   });
+
+  const handleSave = (updated: StudentRecord) => {
+    setStudents((prev) => prev.map((s) => (s.id === updated.id ? updated : s)));
+  };
+
+  const toggleStatus = (student: StudentRecord) => {
+    const newStatus = student.status === "Active" ? "Inactive" : "Active";
+    setStudents((prev) =>
+      prev.map((s) => (s.id === student.id ? { ...s, status: newStatus } : s))
+    );
+    toast({
+      title: `Student ${newStatus === "Active" ? "Activated" : "Deactivated"}`,
+      description: `${student.name} is now ${newStatus.toLowerCase()}.`,
+    });
+  };
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-3xl font-bold text-foreground">
-            Students Management
-          </h2>
+          <h2 className="text-3xl font-bold text-foreground">Students Management</h2>
           <p className="text-muted-foreground mt-1">
             Manage student records, enrollment, and profiles
           </p>
         </div>
-        <Button
-          variant="hero"
-          className="gap-2"
-          onClick={() => setIsDialogOpen(true)}
-        >
+        <Button variant="hero" className="gap-2" onClick={() => setIsDialogOpen(true)}>
           <Plus className="w-4 h-4" />
           Add Student
         </Button>
@@ -163,12 +140,13 @@ const Students = () => {
                   <TableHead>Class</TableHead>
                   <TableHead>Gender</TableHead>
                   <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {filteredStudents.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={6} className="text-center py-8">
+                    <TableCell colSpan={7} className="text-center py-8">
                       <p className="text-muted-foreground">
                         No students found matching your criteria
                       </p>
@@ -177,21 +155,43 @@ const Students = () => {
                 ) : (
                   filteredStudents.map((student) => (
                     <TableRow key={student.id}>
-                      <TableCell className="font-medium">
-                        {student.admissionNo}
-                      </TableCell>
+                      <TableCell className="font-medium">{student.admissionNo}</TableCell>
                       <TableCell>{student.name}</TableCell>
                       <TableCell>{student.id}</TableCell>
                       <TableCell>{student.class}</TableCell>
                       <TableCell>{student.gender}</TableCell>
                       <TableCell>
-                        <Badge
-                          variant={
-                            student.status === "Active" ? "default" : "secondary"
-                          }
-                        >
+                        <Badge variant={student.status === "Active" ? "default" : "secondary"}>
                           {student.status}
                         </Badge>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <div className="flex items-center justify-end gap-1">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => setEditTarget(student)}
+                          >
+                            <Pencil className="w-4 h-4" />
+                          </Button>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="ghost" size="sm">
+                                <MoreHorizontal className="w-4 h-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuItem onClick={() => setEditTarget(student)}>
+                                <Pencil className="w-4 h-4 mr-2" /> Edit Details
+                              </DropdownMenuItem>
+                              <DropdownMenuSeparator />
+                              <DropdownMenuItem onClick={() => toggleStatus(student)}>
+                                <Power className="w-4 h-4 mr-2" />
+                                {student.status === "Active" ? "Deactivate" : "Activate"}
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </div>
                       </TableCell>
                     </TableRow>
                   ))
@@ -202,9 +202,12 @@ const Students = () => {
         </CardContent>
       </Card>
 
-      <StudentRegistrationDialog
-        open={isDialogOpen}
-        onOpenChange={setIsDialogOpen}
+      <StudentRegistrationDialog open={isDialogOpen} onOpenChange={setIsDialogOpen} />
+      <StudentEditDialog
+        open={!!editTarget}
+        onOpenChange={(o) => !o && setEditTarget(null)}
+        student={editTarget}
+        onSave={handleSave}
       />
     </div>
   );
