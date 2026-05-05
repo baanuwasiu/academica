@@ -68,10 +68,10 @@ export function AdminSidebar() {
                       to={item.url}
                       end={item.url === "/admin"}
                       className={({ isActive }) =>
-                        `flex items-center gap-3 rounded-md px-3 py-2 transition-colors duration-200 ${
+                        `relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-all duration-200 ${
                           isActive
-                            ? "!bg-sidebar-accent !text-sidebar-accent-foreground font-semibold shadow-sm ring-1 ring-sidebar-border"
-                            : "!text-sidebar-foreground hover:!bg-sidebar-accent hover:!text-sidebar-accent-foreground"
+                            ? "!bg-primary !text-primary-foreground font-semibold shadow-md shadow-primary/20"
+                            : "!text-sidebar-foreground/80 hover:!bg-sidebar-accent/60 hover:!text-sidebar-foreground"
                         }`
                       }
                     >
