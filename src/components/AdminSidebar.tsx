@@ -1,27 +1,27 @@
-import { 
-  LayoutDashboard, 
-  Users, 
-  GraduationCap, 
+import {
+  LayoutDashboard,
+  Users,
+  GraduationCap,
   ClipboardList,
-  DollarSign, 
+  DollarSign,
   UserCog,
-  LogOut
+  LogOut,
+  Search,
+  GraduationCap as SchoolLogo,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import {
   Sidebar,
   SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { Input } from "@/components/ui/input";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import educationalBg from "@/assets/educational-bg.jpg";
 
 const menuItems = [
   { title: "Dashboard", url: "/admin", icon: LayoutDashboard },
@@ -34,67 +34,111 @@ const menuItems = [
 
 export function AdminSidebar() {
   const { open } = useSidebar();
+  const collapsed = !open;
 
   const handleLogout = () => {
     toast.success("Logged out successfully");
     setTimeout(() => {
       window.location.href = "/";
-    }, 1000);
+    }, 800);
   };
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarContent className="relative bg-sidebar text-sidebar-foreground border-r border-sidebar-border flex flex-col">
-        {/* Subtle educational background */}
-        <div
-          className="absolute inset-0 opacity-[0.04] pointer-events-none"
-          style={{
-            backgroundImage: `url(${educationalBg})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        />
+      <SidebarContent className="bg-sidebar text-sidebar-foreground border-r border-sidebar-border flex flex-col h-full">
+        {/* Brand */}
+        <div className={`flex items-center gap-3 px-4 pt-5 pb-4 ${collapsed ? "justify-center px-2" : ""}`}>
+          <div className="bg-primary rounded-lg p-2 shrink-0">
+            <SchoolLogo className="h-5 w-5 text-primary-foreground" />
+          </div>
+          {!collapsed && (
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-sidebar-foreground truncate">Academica</p>
+              <p className="text-[11px] text-sidebar-foreground/60 truncate">Bright Future Academy</p>
+            </div>
+          )}
+        </div>
 
-        <SidebarGroup className="relative z-10 flex-1">
-          <SidebarGroupLabel className={`${open ? "" : "sr-only"} text-sidebar-foreground/60 font-semibold text-xs uppercase tracking-wider`}>
-            Navigation
-          </SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {menuItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild tooltip={item.title}>
-                    <NavLink
-                      to={item.url}
-                      end={item.url === "/admin"}
-                      className={({ isActive }) =>
-                        `relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-all duration-200 ${
-                          isActive
-                            ? "!bg-primary !text-primary-foreground font-semibold shadow-md shadow-primary/20"
-                            : "!text-sidebar-foreground/80 hover:!bg-sidebar-accent/60 hover:!text-sidebar-foreground"
-                        }`
-                      }
-                    >
-                      <item.icon className="h-5 w-5 shrink-0" />
-                      <span className="font-medium">{item.title}</span>
-                    </NavLink>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {/* Search */}
+        {!collapsed ? (
+          <div className="px-4 pb-3">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-sidebar-foreground/50" />
+              <Input
+                placeholder="Search..."
+                className="pl-9 h-9 bg-sidebar-accent/40 border-transparent focus-visible:ring-1 focus-visible:ring-primary text-sidebar-foreground placeholder:text-sidebar-foreground/50"
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="px-2 pb-3 flex justify-center">
+            <Button variant="ghost" size="icon" className="h-9 w-9 text-sidebar-foreground/70 hover:bg-sidebar-accent/60">
+              <Search className="h-4 w-4" />
+            </Button>
+          </div>
+        )}
 
-        {/* Logout */}
-        <div className="relative z-10 p-3 border-t border-sidebar-border">
-          <Button
-            variant="outline"
-            className={`w-full justify-start gap-2 bg-transparent border-sidebar-border text-sidebar-foreground hover:bg-destructive/10 hover:text-destructive hover:border-destructive/30 ${!open && "px-2"}`}
-            onClick={handleLogout}
-          >
-            <LogOut className="h-5 w-5" />
-            {open && <span className="font-medium">Logout</span>}
-          </Button>
+        {/* Nav */}
+        <div className="flex-1 overflow-y-auto px-2">
+          <SidebarMenu className="gap-1">
+            {menuItems.map((item) => (
+              <SidebarMenuItem key={item.title}>
+                <SidebarMenuButton asChild tooltip={item.title} className="h-10">
+                  <NavLink
+                    to={item.url}
+                    end={item.url === "/admin"}
+                    className={({ isActive }) =>
+                      `flex items-center gap-3 rounded-lg ${collapsed ? "justify-center px-0" : "px-3"} py-2.5 text-sm transition-colors ${
+                        isActive
+                          ? "!bg-primary !text-primary-foreground font-semibold"
+                          : "!text-sidebar-foreground hover:!bg-primary/10 hover:!text-primary"
+                      }`
+                    }
+                  >
+                    <item.icon className="h-5 w-5 shrink-0" />
+                    {!collapsed && <span className="font-medium">{item.title}</span>}
+                  </NavLink>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </div>
+
+        {/* User info & logout - fixed bottom */}
+        <div className={`border-t border-sidebar-border mt-auto ${collapsed ? "p-2" : "p-3"}`}>
+          <div className={`flex items-center gap-3 ${collapsed ? "justify-center" : ""}`}>
+            <Avatar className="h-9 w-9 shrink-0">
+              <AvatarFallback className="bg-primary/15 text-primary text-xs font-semibold">AI</AvatarFallback>
+            </Avatar>
+            {!collapsed && (
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-semibold text-sidebar-foreground truncate">Dr. Amina Ibrahim</p>
+                <p className="text-[11px] text-sidebar-foreground/60 truncate">admin@brightfuture.com</p>
+              </div>
+            )}
+            {!collapsed && (
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleLogout}
+                className="h-8 w-8 text-sidebar-foreground/70 hover:text-destructive hover:bg-destructive/10"
+                title="Logout"
+              >
+                <LogOut className="h-4 w-4" />
+              </Button>
+            )}
+          </div>
+          {collapsed && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={handleLogout}
+              className="mt-2 h-9 w-9 mx-auto flex text-sidebar-foreground/70 hover:text-destructive hover:bg-destructive/10"
+              title="Logout"
+            >
+              <LogOut className="h-4 w-4" />
+            </Button>
+          )}
         </div>
       </SidebarContent>
     </Sidebar>
