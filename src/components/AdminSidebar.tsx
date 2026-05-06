@@ -9,7 +9,7 @@ import {
   Search,
   GraduationCap as SchoolLogo,
 } from "lucide-react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import {
   Sidebar,
   SidebarContent,
@@ -34,7 +34,10 @@ const menuItems = [
 
 export function AdminSidebar() {
   const { open } = useSidebar();
+  const { pathname } = useLocation();
   const collapsed = !open;
+
+  const isMenuItemActive = (url: string) => (url === "/admin" ? pathname === url : pathname.startsWith(url));
 
   const handleLogout = () => {
     toast.success("Logged out successfully");
@@ -81,26 +84,29 @@ export function AdminSidebar() {
         {/* Nav */}
         <div className="flex-1 overflow-y-auto px-2">
           <SidebarMenu className="gap-1">
-            {menuItems.map((item) => (
+            {menuItems.map((item) => {
+              const active = isMenuItemActive(item.url);
+
+              return (
               <SidebarMenuItem key={item.title}>
-                <SidebarMenuButton asChild tooltip={item.title} className="h-10">
+                <SidebarMenuButton
+                  asChild
+                  tooltip={item.title}
+                  isActive={active}
+                  className={`h-11 rounded-xl text-sidebar-foreground hover:bg-primary/10 hover:text-primary data-[active=true]:bg-primary data-[active=true]:text-primary-foreground data-[active=true]:hover:bg-primary data-[active=true]:hover:text-primary-foreground ${collapsed ? "!size-10 !p-0 justify-center" : "px-3"}`}
+                >
                   <NavLink
                     to={item.url}
                     end={item.url === "/admin"}
-                    className={({ isActive }) =>
-                      `flex items-center gap-3 rounded-lg ${collapsed ? "justify-center px-0" : "px-3"} py-2.5 text-sm transition-colors ${
-                        isActive
-                          ? "!bg-primary !text-primary-foreground font-semibold"
-                          : "!text-sidebar-foreground hover:!bg-primary/10 hover:!text-primary"
-                      }`
-                    }
+                    className={`flex items-center gap-3 ${collapsed ? "justify-center" : ""} text-sm transition-colors`}
                   >
                     <item.icon className="h-5 w-5 shrink-0" />
                     {!collapsed && <span className="font-medium">{item.title}</span>}
                   </NavLink>
                 </SidebarMenuButton>
               </SidebarMenuItem>
-            ))}
+              );
+            })}
           </SidebarMenu>
         </div>
 
