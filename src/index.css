@@ -48,7 +48,7 @@ All colors MUST be HSL.
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     --sidebar-background: 30 30% 98%;
-    --sidebar-foreground: 222 47% 11%;
+    --sidebar-foreground: 0 0% 0%;
     --sidebar-primary: 24 95% 53%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 24 95% 95%;
@@ -91,7 +91,7 @@ All colors MUST be HSL.
     --shadow-soft: 0 4px 6px -1px hsl(0 0% 0% / 0.2), 0 2px 4px -1px hsl(0 0% 0% / 0.12);
     --shadow-medium: 0 10px 15px -3px hsl(0 0% 0% / 0.3), 0 4px 6px -2px hsl(0 0% 0% / 0.2);
     --sidebar-background: 30 30% 98%;
-    --sidebar-foreground: 222 47% 11%;
+    --sidebar-foreground: 0 0% 0%;
     --sidebar-primary: 24 95% 53%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 24 95% 95%;
