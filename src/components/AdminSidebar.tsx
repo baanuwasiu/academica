@@ -3,6 +3,7 @@ import {
   Users,
   GraduationCap,
   ClipboardList,
+  FileQuestion,
   DollarSign,
   UserCog,
   LogOut,
@@ -28,6 +29,7 @@ const menuItems = [
   { title: "Students", url: "/admin/students", icon: Users },
   { title: "Academics", url: "/admin/academics", icon: GraduationCap },
   { title: "Results", url: "/admin/results", icon: ClipboardList },
+  { title: "Examinations", url: "/admin/examinations", icon: FileQuestion },
   { title: "Finance", url: "/admin/finance", icon: DollarSign },
   { title: "Users & Roles", url: "/admin/users", icon: UserCog },
 ];
