@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Navbar from "@/components/Navbar";
-import { UserCircle, Mail, Lock, ArrowRight, ArrowLeft, ShieldCheck } from "lucide-react";
+import { UserCircle, Mail, Lock, ArrowRight, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { toast } from "sonner";
@@ -35,14 +35,6 @@ const ParentLogin = () => {
         <div className="absolute bottom-0 -left-24 w-80 h-80 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="container mx-auto max-w-md relative">
-          <Link
-            to="/login"
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-8"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to portal selection
-          </Link>
-
           <div className="text-center mb-8">
             <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-secondary to-secondary/70 shadow-lg shadow-secondary/30 mb-5 -rotate-3 hover:rotate-0 transition-transform">
               <UserCircle className="w-10 h-10 text-secondary-foreground" />
