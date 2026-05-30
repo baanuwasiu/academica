@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Navbar from "@/components/Navbar";
-import { UserCircle, Mail, Lock, ArrowRight, ArrowLeft, ShieldCheck } from "lucide-react";
+import { UserCircle, Mail, Lock, ArrowRight, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { toast } from "sonner";
