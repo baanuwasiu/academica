@@ -26,7 +26,7 @@ import { toast } from "sonner";
 
 const menuItems = [
   { title: "Dashboard", url: "/admin", icon: LayoutDashboard },
-  { title: "Students", url: "/admin/students", icon: Users },
+  { title: "Enrollment", url: "/admin/students", icon: Users },
   { title: "Academics", url: "/admin/academics", icon: GraduationCap },
   { title: "Results", url: "/admin/results", icon: ClipboardList },
   { title: "Examinations", url: "/admin/examinations", icon: FileQuestion },
