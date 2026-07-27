@@ -1,23 +1,11 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { 
-  Users, 
-  GraduationCap, 
-  TrendingUp, 
-  TrendingDown,
-  DollarSign,
-  UserCheck,
-  BookOpen,
-  Calendar
-} from "lucide-react";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { Users, GraduationCap, TrendingUp, DollarSign, UserCheck, BookOpen, Calendar, AlertTriangle, ChevronRight } from "lucide-react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { Link } from "react-router-dom";
+import { SessionBadge } from "@/components/session/SessionTermSwitcher";
+import { LineChart, Line, BarChart, Bar, RadialBarChart, RadialBar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
+import { enrollmentTrend, attendanceWeek, feesCollection, profitCompare } from "@/data/mock";
 
 const Dashboard = () => {
   // Mock data
