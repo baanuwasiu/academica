@@ -1,23 +1,11 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { 
-  Users, 
-  GraduationCap, 
-  TrendingUp, 
-  TrendingDown,
-  DollarSign,
-  UserCheck,
-  BookOpen,
-  Calendar
-} from "lucide-react";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { Users, GraduationCap, TrendingUp, DollarSign, UserCheck, BookOpen, Calendar, AlertTriangle, ChevronRight } from "lucide-react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { Link } from "react-router-dom";
+import { SessionBadge } from "@/components/session/SessionTermSwitcher";
+import { LineChart, Line, BarChart, Bar, RadialBarChart, RadialBar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
+import { enrollmentTrend, attendanceWeek, feesCollection, profitCompare } from "@/data/mock";
 
 const Dashboard = () => {
   // Mock data
@@ -73,9 +61,12 @@ const Dashboard = () => {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div>
-        <h2 className="text-3xl font-bold text-foreground">Dashboard Overview</h2>
-        <p className="text-muted-foreground mt-1">Welcome back! Here's what's happening in your school.</p>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 className="text-3xl font-bold text-foreground">Dashboard Overview</h2>
+          <p className="text-muted-foreground mt-1">Welcome back! Here's what's happening in your school.</p>
+        </div>
+        <SessionBadge />
       </div>
 
       {/* Metrics Grid */}
@@ -114,6 +105,47 @@ const Dashboard = () => {
           </Card>
         ))}
       </div>
+
+      {/* Chart Row */}
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <Card><CardHeader className="pb-2"><CardTitle className="text-sm">Enrollment Trend</CardTitle></CardHeader>
+          <CardContent className="h-40"><ResponsiveContainer width="100%" height="100%">
+            <LineChart data={enrollmentTrend}><XAxis dataKey="term" hide /><YAxis hide /><Tooltip />
+              <Line type="monotone" dataKey="students" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} /></LineChart>
+          </ResponsiveContainer></CardContent></Card>
+        <Card><CardHeader className="pb-2"><CardTitle className="text-sm">Fees Collection</CardTitle></CardHeader>
+          <CardContent className="h-40"><ResponsiveContainer width="100%" height="100%">
+            <RadialBarChart data={feesCollection} innerRadius="65%" outerRadius="95%" startAngle={90} endAngle={-270}>
+              <RadialBar dataKey="value" fill="hsl(var(--primary))" cornerRadius={10} background /></RadialBarChart>
+          </ResponsiveContainer><p className="text-center -mt-24 text-2xl font-bold text-primary pointer-events-none">85%</p></CardContent></Card>
+        <Card><CardHeader className="pb-2"><CardTitle className="text-sm">Attendance This Week</CardTitle></CardHeader>
+          <CardContent className="h-40"><ResponsiveContainer width="100%" height="100%">
+            <BarChart data={attendanceWeek}><CartesianGrid strokeDasharray="3 3" vertical={false} /><XAxis dataKey="day" fontSize={11} /><YAxis hide domain={[80, 100]} /><Tooltip />
+              <Bar dataKey="rate" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} /></BarChart>
+          </ResponsiveContainer></CardContent></Card>
+        <Card><CardHeader className="pb-2"><CardTitle className="text-sm">Profit vs Last Term</CardTitle></CardHeader>
+          <CardContent className="h-40"><ResponsiveContainer width="100%" height="100%">
+            <BarChart data={profitCompare}><CartesianGrid strokeDasharray="3 3" vertical={false} /><XAxis dataKey="term" fontSize={11} /><YAxis hide /><Tooltip />
+              <Bar dataKey="profit" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} /></BarChart>
+          </ResponsiveContainer></CardContent></Card>
+      </div>
+
+      {/* Attention Required */}
+      <Card className="border-2 border-amber-200 dark:border-amber-900/40 bg-amber-50/50 dark:bg-amber-950/20">
+        <CardHeader><CardTitle className="flex items-center gap-2 text-amber-800 dark:text-amber-200"><AlertTriangle className="h-5 w-5" />Attention Required</CardTitle></CardHeader>
+        <CardContent className="divide-y divide-amber-200/60 dark:divide-amber-900/40">
+          {[
+            { label: "3 leave requests awaiting approval", to: "/admin/hr" },
+            { label: "SS 2A results unpublished for First Term", to: "/admin/results" },
+            { label: "12 invoices overdue (₦1.45M)", to: "/admin/finance" },
+          ].map((it) => (
+            <Link key={it.to} to={it.to} className="flex items-center justify-between py-3 hover:text-primary transition-colors">
+              <span className="text-sm font-medium">{it.label}</span><ChevronRight className="h-4 w-4" />
+            </Link>
+          ))}
+        </CardContent>
+      </Card>
+
 
       {/* Two Column Layout */}
       <div className="grid gap-6 lg:grid-cols-2">
