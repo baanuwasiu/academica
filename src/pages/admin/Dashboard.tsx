@@ -61,9 +61,12 @@ const Dashboard = () => {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div>
-        <h2 className="text-3xl font-bold text-foreground">Dashboard Overview</h2>
-        <p className="text-muted-foreground mt-1">Welcome back! Here's what's happening in your school.</p>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 className="text-3xl font-bold text-foreground">Dashboard Overview</h2>
+          <p className="text-muted-foreground mt-1">Welcome back! Here's what's happening in your school.</p>
+        </div>
+        <SessionBadge />
       </div>
 
       {/* Metrics Grid */}
