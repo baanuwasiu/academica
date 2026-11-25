@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local assessment artefacts
+audit/
+.tmp/
+.chrome-academica/

@@ -4,100 +4,123 @@
 
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
 All colors MUST be HSL.
+AMIS edition: deep green, gold, cream. Serif display, Segoe UI body.
 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    --background: 40 30% 98%;
+    --foreground: 160 32% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 160 32% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 160 32% 10%;
 
-    /* Educational Orange - Primary Brand Color */
-    --primary: 24 95% 53%;
-    --primary-foreground: 0 0% 100%;
-    --primary-light: 24 95% 65%;
-    
-    /* Deep Blue - Trust & Professionalism */
-    --secondary: 222 47% 11%;
-    --secondary-foreground: 0 0% 100%;
+    /* AMIS deep green */
+    --primary: 162 68% 13.5%;
+    --primary-foreground: 44 48% 94%;
+    --primary-light: 162 45% 24%;
 
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    /* Near-black green for inverted sections */
+    --secondary: 162 45% 8%;
+    --secondary-foreground: 44 48% 94%;
 
-    --accent: 24 95% 95%;
-    --accent-foreground: 24 95% 53%;
+    --muted: 42 25% 95%;
+    --muted-foreground: 160 8% 40%;
 
-    --destructive: 0 84% 60%;
+    /* Pale gold wash for hover states */
+    --accent: 42 55% 92%;
+    --accent-foreground: 162 62% 16%;
+
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 24 95% 53%;
+    --border: 42 20% 87%;
+    --input: 42 20% 87%;
+    --ring: 42 52% 54%;
+
+    /* AMIS gold, used directly where a brand accent is wanted */
+    --gold: 42 52% 54%;
+    --gold-soft: 42 60% 88%;
+    --gold-foreground: 162 68% 11%;
 
     --radius: 0.75rem;
-    
+
     /* Custom Design Tokens */
-    --gradient-hero: linear-gradient(135deg, hsl(24 95% 53% / 0.1), hsl(222 47% 11% / 0.05));
-    --shadow-soft: 0 4px 6px -1px hsl(222 47% 11% / 0.1), 0 2px 4px -1px hsl(222 47% 11% / 0.06);
-    --shadow-medium: 0 10px 15px -3px hsl(222 47% 11% / 0.1), 0 4px 6px -2px hsl(222 47% 11% / 0.05);
+    --gradient-hero: linear-gradient(135deg, hsl(162 68% 13.5% / 0.07), hsl(42 52% 54% / 0.12));
+    --shadow-soft: 0 4px 6px -1px hsl(162 68% 13.5% / 0.10), 0 2px 4px -1px hsl(162 68% 13.5% / 0.06);
+    --shadow-medium: 0 10px 15px -3px hsl(162 68% 13.5% / 0.12), 0 4px 6px -2px hsl(162 68% 13.5% / 0.06);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
-    --sidebar-background: 30 30% 98%;
-    --sidebar-foreground: 0 0% 0%;
-    --sidebar-primary: 24 95% 53%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 24 95% 95%;
-    --sidebar-accent-foreground: 24 95% 40%;
-    --sidebar-border: 214 32% 91%;
-    --sidebar-ring: 24 95% 53%;
+    --chart-1: 162 68% 20%;
+    --chart-2: 42 52% 54%;
+    --chart-3: 174 45% 38%;
+    --chart-4: 86 35% 42%;
+    --chart-5: 28 55% 48%;
+
+    --sidebar-background: 162 68% 12%;
+    --sidebar-foreground: 44 40% 92%;
+    --sidebar-primary: 42 52% 54%;
+    --sidebar-primary-foreground: 162 68% 9%;
+    --sidebar-accent: 162 45% 18%;
+    --sidebar-accent-foreground: 44 45% 94%;
+    --sidebar-border: 162 40% 20%;
+    --sidebar-ring: 42 52% 54%;
   }
 
   .dark {
-    --background: 222 47% 11%;
-    --foreground: 0 0% 98%;
+    --background: 162 45% 8%;
+    --foreground: 44 40% 94%;
 
-    --card: 217 33% 17%;
-    --card-foreground: 0 0% 98%;
+    --card: 162 40% 11%;
+    --card-foreground: 44 40% 94%;
 
-    --popover: 217 33% 17%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 162 40% 11%;
+    --popover-foreground: 44 40% 94%;
 
-    --primary: 24 95% 53%;
-    --primary-foreground: 0 0% 100%;
-    --primary-light: 24 95% 65%;
+    --primary: 42 52% 54%;
+    --primary-foreground: 162 68% 9%;
+    --primary-light: 42 52% 66%;
 
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 162 40% 14%;
+    --secondary-foreground: 44 40% 94%;
 
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 162 30% 14%;
+    --muted-foreground: 44 15% 70%;
 
-    --accent: 217 33% 22%;
-    --accent-foreground: 24 95% 53%;
+    --accent: 162 35% 18%;
+    --accent-foreground: 42 52% 62%;
 
-    --destructive: 0 63% 31%;
+    --destructive: 0 63% 40%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 24 95% 53%;
-    
-    --gradient-hero: linear-gradient(135deg, hsl(24 95% 53% / 0.15), hsl(222 47% 11% / 0.1));
-    --shadow-soft: 0 4px 6px -1px hsl(0 0% 0% / 0.2), 0 2px 4px -1px hsl(0 0% 0% / 0.12);
-    --shadow-medium: 0 10px 15px -3px hsl(0 0% 0% / 0.3), 0 4px 6px -2px hsl(0 0% 0% / 0.2);
-    --sidebar-background: 30 30% 98%;
-    --sidebar-foreground: 0 0% 0%;
-    --sidebar-primary: 24 95% 53%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 24 95% 95%;
-    --sidebar-accent-foreground: 24 95% 40%;
-    --sidebar-border: 214 32% 91%;
-    --sidebar-ring: 24 95% 53%;
+    --border: 162 30% 20%;
+    --input: 162 30% 20%;
+    --ring: 42 52% 54%;
+
+    --gold: 42 52% 54%;
+    --gold-soft: 42 35% 30%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(162 68% 13.5% / 0.4), hsl(42 52% 54% / 0.08));
+    --shadow-soft: 0 4px 6px -1px hsl(0 0% 0% / 0.25), 0 2px 4px -1px hsl(0 0% 0% / 0.15);
+    --shadow-medium: 0 10px 15px -3px hsl(0 0% 0% / 0.35), 0 4px 6px -2px hsl(0 0% 0% / 0.2);
+
+    --chart-1: 42 52% 54%;
+    --chart-2: 162 40% 55%;
+    --chart-3: 174 40% 55%;
+    --chart-4: 86 30% 55%;
+    --chart-5: 28 50% 58%;
+
+    --sidebar-background: 162 68% 10%;
+    --sidebar-foreground: 44 40% 92%;
+    --sidebar-primary: 42 52% 54%;
+    --sidebar-primary-foreground: 162 68% 9%;
+    --sidebar-accent: 162 45% 16%;
+    --sidebar-accent-foreground: 44 45% 94%;
+    --sidebar-border: 162 40% 18%;
+    --sidebar-ring: 42 52% 54%;
   }
 }
 
@@ -108,5 +131,53 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: -0.015em;
+  }
+
+  .font-display {
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer components {
+  /* Subtle Islamic geometric ground, used on hero and inverted bands */
+  .amis-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23C6A14B' stroke-width='1' stroke-opacity='0.28'%3E%3Cpath d='M60 6 L74 32 L102 32 L88 58 L102 84 L74 84 L60 110 L46 84 L18 84 L32 58 L18 32 L46 32 Z'/%3E%3Ccircle cx='60' cy='58' r='13'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 120px 120px;
+  }
+
+  .amis-rule {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsl(var(--gold)), transparent);
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-sheet,
+  .print-sheet * {
+    visibility: visible;
+  }
+  .print-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  .no-print {
+    display: none !important;
+  }
+  @page {
+    margin: 12mm;
   }
 }

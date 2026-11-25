@@ -1,7 +1,7 @@
 import {
   LayoutDashboard, Users, GraduationCap, ClipboardList, FileQuestion, DollarSign, UserCog,
-  LogOut, Search, GraduationCap as SchoolLogo, CalendarCheck, CalendarDays, UserPlus,
-  Wallet, Briefcase, HeartPulse, Bus, MessageSquare, BarChart3, FileText,
+  LogOut, Search, CalendarCheck, CalendarDays, UserPlus,
+  Wallet, Briefcase, HeartPulse, Bus, MessageSquare, BarChart3, FileText, ReceiptText,
 } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
@@ -10,6 +10,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { AmisMark } from "@/components/brand/AmisMark";
 import { toast } from "sonner";
 
 type Item = { title: string; url: string; icon: React.ComponentType<{ className?: string }> };
@@ -28,6 +29,7 @@ const groups: Group[] = [
   { label: "Operations", items: [
     { title: "Admissions", url: "/admin/admissions", icon: UserPlus },
     { title: "Finance", url: "/admin/finance", icon: DollarSign },
+    { title: "Subscription", url: "/admin/billing", icon: ReceiptText },
     { title: "Payroll", url: "/admin/payroll", icon: Wallet },
     { title: "Staff HR", url: "/admin/hr", icon: Briefcase },
   ]},
@@ -61,11 +63,13 @@ export function AdminSidebar() {
       <SidebarContent className="bg-sidebar text-sidebar-foreground border-r border-sidebar-border flex flex-col h-full">
         {/* Brand */}
         <div className={`flex items-center gap-3 px-4 pt-5 pb-4 ${collapsed ? "justify-center px-2" : ""}`}>
-          <div className="bg-primary rounded-lg p-2 shrink-0"><SchoolLogo className="h-5 w-5 text-primary-foreground" /></div>
+          <div className="grid place-items-center h-10 w-10 rounded-xl bg-[hsl(var(--gold))] text-[hsl(var(--gold-foreground))] shrink-0">
+            <AmisMark className="h-6 w-6" />
+          </div>
           {!collapsed && (
             <div className="min-w-0">
-              <p className="text-sm font-bold text-sidebar-foreground truncate">Academica</p>
-              <p className="text-[11px] text-sidebar-foreground/60 truncate">Bright Future Academy</p>
+              <p className="font-display text-sm font-bold text-sidebar-foreground truncate">Academica</p>
+              <p className="text-[11px] text-sidebar-foreground/60 truncate">Al-Hikmah Academy</p>
             </div>
           )}
         </div>
@@ -101,7 +105,7 @@ export function AdminSidebar() {
                         asChild
                         tooltip={item.title}
                         isActive={active}
-                        className={`h-10 rounded-xl text-sidebar-foreground hover:bg-primary/10 hover:text-primary data-[active=true]:bg-primary data-[active=true]:text-primary-foreground data-[active=true]:hover:bg-primary data-[active=true]:hover:text-primary-foreground ${collapsed ? "!size-10 !p-0 justify-center" : "px-3"}`}
+                        className={`h-10 rounded-xl text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground data-[active=true]:hover:bg-sidebar-primary data-[active=true]:hover:text-sidebar-primary-foreground ${collapsed ? "!size-10 !p-0 justify-center" : "px-3"}`}
                       >
                         <NavLink to={item.url} end={item.url === "/admin"} className={`flex items-center gap-3 ${collapsed ? "justify-center" : ""} text-sm transition-colors`}>
                           <item.icon className="h-5 w-5 shrink-0" />
@@ -123,7 +127,7 @@ export function AdminSidebar() {
             {!collapsed && (
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-semibold text-sidebar-foreground truncate">Dr. Amina Ibrahim</p>
-                <p className="text-[11px] text-sidebar-foreground/60 truncate">admin@brightfuture.com</p>
+                <p className="text-[11px] text-sidebar-foreground/60 truncate">admin@alhikmah.edu.ng</p>
               </div>
             )}
             {!collapsed && (

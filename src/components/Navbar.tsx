@@ -1,54 +1,49 @@
 import { Button } from "@/components/ui/button";
-import { GraduationCap, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { AmisLockup } from "@/components/brand/AmisMark";
 
 const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/70 border-b border-border">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
-            <div className="bg-primary rounded-lg p-2 group-hover:scale-110 transition-transform duration-300">
-              <GraduationCap className="h-6 w-6 text-primary-foreground" />
-            </div>
-            <span className="text-xl font-bold text-foreground">Academica</span>
+            <AmisLockup subtitle="for AMIS member schools" light compact />
           </Link>
 
-          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            <Link to="/" className="text-foreground/80 hover:text-primary transition-colors duration-200 font-medium">
-              Home
-            </Link>
             <Link to="/#features" className="text-foreground/80 hover:text-primary transition-colors duration-200 font-medium">
-              Features
+              What it does
             </Link>
-            <Link to="/#about" className="text-foreground/80 hover:text-primary transition-colors duration-200 font-medium">
-              About
+            <Link to="/parent" className="text-foreground/80 hover:text-primary transition-colors duration-200 font-medium">
+              Parent portal
+            </Link>
+            <Link to="/#pricing" className="text-foreground/80 hover:text-primary transition-colors duration-200 font-medium">
+              Pricing
             </Link>
           </div>
 
-          {/* Desktop Auth Buttons */}
           <div className="hidden md:flex items-center gap-3">
-            <Link to="/school-signup">
+            <Link to="/parent">
               <Button variant="outline" size="default">
-                Register School
+                Parent portal
               </Button>
             </Link>
-            <Link to="/login">
+            <Link to="/staff-login">
               <Button variant="default" size="default">
-                Log In
+                School sign-in
               </Button>
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
             className="md:hidden p-2 rounded-lg hover:bg-accent transition-colors"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Menu"
           >
             {mobileMenuOpen ? (
               <X className="h-6 w-6 text-foreground" />
@@ -59,40 +54,27 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-border bg-background">
           <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
-            <Link
-              to="/"
-              className="text-foreground/80 hover:text-primary transition-colors duration-200 font-medium py-2"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Home
+            <Link to="/#features" className="text-foreground/80 font-medium py-2" onClick={() => setMobileMenuOpen(false)}>
+              What it does
             </Link>
-            <Link
-              to="/#features"
-              className="text-foreground/80 hover:text-primary transition-colors duration-200 font-medium py-2"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Features
+            <Link to="/parent" className="text-foreground/80 font-medium py-2" onClick={() => setMobileMenuOpen(false)}>
+              Parent portal
             </Link>
-            <Link
-              to="/#about"
-              className="text-foreground/80 hover:text-primary transition-colors duration-200 font-medium py-2"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              About
+            <Link to="/#pricing" className="text-foreground/80 font-medium py-2" onClick={() => setMobileMenuOpen(false)}>
+              Pricing
             </Link>
             <div className="flex flex-col gap-2 pt-4 border-t border-border">
-              <Link to="/school-signup" onClick={() => setMobileMenuOpen(false)}>
+              <Link to="/parent" onClick={() => setMobileMenuOpen(false)}>
                 <Button variant="outline" size="default" className="w-full">
-                  Register School
+                  Parent portal
                 </Button>
               </Link>
-              <Link to="/login" onClick={() => setMobileMenuOpen(false)}>
+              <Link to="/staff-login" onClick={() => setMobileMenuOpen(false)}>
                 <Button variant="default" size="default" className="w-full">
-                  Log In
+                  School sign-in
                 </Button>
               </Link>
             </div>

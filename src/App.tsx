@@ -8,7 +8,6 @@ import Index from "./pages/Index";
 import SchoolSignup from "./pages/SchoolSignup";
 import Login from "./pages/Login";
 import StaffLogin from "./pages/StaffLogin";
-import ParentLogin from "./pages/ParentLogin";
 import { AdminLayout } from "./layouts/AdminLayout";
 import Dashboard from "./pages/admin/Dashboard";
 import Students from "./pages/admin/Students";
@@ -19,6 +18,7 @@ import Results from "./pages/admin/Results";
 import Examinations from "./pages/admin/Examinations";
 import Admissions from "./pages/admin/Admissions";
 import Finance from "./pages/admin/Finance";
+import Billing from "./pages/admin/Billing";
 import Payroll from "./pages/admin/Payroll";
 import HR from "./pages/admin/HR";
 import Wellbeing from "./pages/admin/Wellbeing";
@@ -27,10 +27,7 @@ import Communication from "./pages/admin/Communication";
 import Analytics from "./pages/admin/Analytics";
 import Reports from "./pages/admin/Reports";
 import Users from "./pages/admin/Users";
-import { ParentLayout } from "./layouts/ParentLayout";
-import ParentDashboard from "./pages/parent/Dashboard";
-import ParentResults from "./pages/parent/Results";
-import ParentCommunication from "./pages/parent/Communication";
+import ParentDemoPortal from "./pages/parent/DemoPortal";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -47,7 +44,9 @@ const App = () => (
             <Route path="/school-signup" element={<SchoolSignup />} />
             <Route path="/login" element={<Login />} />
             <Route path="/staff-login" element={<StaffLogin />} />
-            <Route path="/parent-login" element={<ParentLogin />} />
+
+            {/* Parent portal — public demonstration */}
+            <Route path="/parent" element={<ParentDemoPortal />} />
 
             {/* Admin Routes */}
             <Route path="/admin" element={<AdminLayout />}>
@@ -60,6 +59,7 @@ const App = () => (
               <Route path="examinations" element={<Examinations />} />
               <Route path="admissions" element={<Admissions />} />
               <Route path="finance" element={<Finance />} />
+              <Route path="billing" element={<Billing />} />
               <Route path="payroll" element={<Payroll />} />
               <Route path="hr" element={<HR />} />
               <Route path="wellbeing" element={<Wellbeing />} />
@@ -68,13 +68,6 @@ const App = () => (
               <Route path="analytics" element={<Analytics />} />
               <Route path="reports" element={<Reports />} />
               <Route path="users" element={<Users />} />
-            </Route>
-
-            {/* Parent Routes */}
-            <Route path="/parent" element={<ParentLayout />}>
-              <Route path="dashboard" element={<ParentDashboard />} />
-              <Route path="results" element={<ParentResults />} />
-              <Route path="communication" element={<ParentCommunication />} />
             </Route>
 
             <Route path="*" element={<NotFound />} />

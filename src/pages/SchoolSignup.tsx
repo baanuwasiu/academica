@@ -134,7 +134,7 @@ const SchoolSignup = () => {
                     <Label htmlFor="schoolName" className="flex items-center gap-2">
                       <Building2 className="w-4 h-4 text-primary" /> School Name
                     </Label>
-                    <Input id="schoolName" name="schoolName" placeholder="e.g., Bright Future Academy"
+                    <Input id="schoolName" name="schoolName" placeholder="e.g., Al-Hikmah Academy"
                       value={formData.schoolName} onChange={handleChange} className="h-12" />
                   </div>
                   <div className="space-y-2">

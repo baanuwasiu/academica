@@ -54,7 +54,7 @@ export function ParentLayout() {
           <div className="flex items-center gap-2">
             <GraduationCap className="h-6 w-6 text-primary" />
             <div>
-              <h1 className="text-lg font-bold">Bright Future Academy</h1>
+              <h1 className="text-lg font-bold">Al-Hikmah Academy</h1>
               <p className="text-xs text-muted-foreground">Parent Portal</p>
             </div>
           </div>
@@ -105,7 +105,7 @@ export function ParentLayout() {
       {/* Footer */}
       <footer className="border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 mt-12">
         <div className="container py-6 text-center text-sm text-muted-foreground">
-          <p>© 2025 Bright Future Academy. All rights reserved.</p>
+          <p>© 2025 Al-Hikmah Academy. All rights reserved.</p>
         </div>
       </footer>
     </div>

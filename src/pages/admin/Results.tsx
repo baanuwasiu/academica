@@ -5,7 +5,6 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ResultEntryGrid } from "@/components/results/ResultEntryGrid";
-import { PaymentModal } from "@/components/results/PaymentModal";
 import { StudentResultsList } from "@/components/results/StudentResultsList";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ClipboardList, CreditCard, CheckCircle, Zap, Eye } from "lucide-react";
@@ -15,7 +14,6 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 const Results = () => {
   const [selectedClass, setSelectedClass] = useState<string>("");
   const [selectedTerm, setSelectedTerm] = useState<string>("");
-  const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [isProcessed, setIsProcessed] = useState(false);
 
   // Mock data for classes
@@ -35,16 +33,12 @@ const Results = () => {
     { id: "3", name: "Third Term 2024/2025" },
   ];
 
-  const studentCount = 50; // Mock student count
+  const studentCount = 5; // Mock student count
 
   const handleProcessResults = () => {
-    setShowPaymentModal(true);
-  };
-
-  const handlePaymentSuccess = () => {
     setIsProcessed(true);
-    toast.success("Payment Successful!", {
-      description: "Results have been processed and ledger generated successfully.",
+    toast.success("Results processed", {
+      description: "Grades calculated, report cards generated and the parent portal updated.",
     });
   };
 
@@ -159,7 +153,7 @@ const Results = () => {
                         This will process all entered scores, calculate grades, generate report cards, and update the student ledger.
                       </p>
                       <p className="text-sm font-medium text-primary">
-                        Processing fee: ₦150 per student
+                        Included in your AMIS subscription — no per-run charge.
                       </p>
                     </div>
                     <Button
@@ -169,7 +163,7 @@ const Results = () => {
                       className="w-full sm:w-auto shadow-lg hover:shadow-xl transition-shadow"
                     >
                       <CreditCard className="w-5 h-5 mr-2" />
-                      {isProcessed ? "Already Processed" : "Process Results & Generate Ledger"}
+                      {isProcessed ? "Already processed" : "Process results & generate report cards"}
                     </Button>
                   </div>
                 </CardContent>
@@ -185,15 +179,6 @@ const Results = () => {
               />
             </TabsContent>
           </Tabs>
-
-          <PaymentModal
-            open={showPaymentModal}
-            onOpenChange={setShowPaymentModal}
-            studentCount={studentCount}
-            className={classes.find(c => c.id === selectedClass)?.name || ""}
-            term={terms.find(t => t.id === selectedTerm)?.name || ""}
-            onPaymentSuccess={handlePaymentSuccess}
-          />
         </>
       )}
     </div>

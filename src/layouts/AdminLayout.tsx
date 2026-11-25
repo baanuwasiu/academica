@@ -9,7 +9,7 @@ export function AdminLayout() {
       <div className="min-h-screen flex w-full">
         <AdminSidebar />
         <div className="flex-1 flex flex-col">
-          <AdminHeader schoolName="Bright Future Academy" />
+          <AdminHeader schoolName="Al-Hikmah Academy" />
           <main className="flex-1 p-6 bg-muted/30">
             <Outlet />
           </main>
