@@ -1,7 +1,8 @@
 import {
-  LayoutDashboard, Users, GraduationCap, ClipboardList, FileQuestion, DollarSign, UserCog,
+  LayoutDashboard, Users, GraduationCap, ClipboardList, FileQuestion, UserCog,
   LogOut, Search, CalendarCheck, CalendarDays, UserPlus,
   Wallet, Briefcase, HeartPulse, Bus, MessageSquare, BarChart3, FileText, ReceiptText,
+  Gauge, ArrowLeftRight, BookOpen, BookText, Scale, FileBarChart,
 } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
@@ -13,12 +14,12 @@ import { Button } from "@/components/ui/button";
 import { AmisMark } from "@/components/brand/AmisMark";
 import { toast } from "sonner";
 
-type Item = { title: string; url: string; icon: React.ComponentType<{ className?: string }> };
+type Item = { title: string; url: string; icon: React.ComponentType<{ className?: string }>; exact?: boolean };
 type Group = { label: string; items: Item[] };
 
 const groups: Group[] = [
   { label: "Core", items: [
-    { title: "Dashboard", url: "/admin", icon: LayoutDashboard },
+    { title: "Dashboard", url: "/admin", icon: LayoutDashboard, exact: true },
     { title: "Enrollment", url: "/admin/students", icon: Users },
     { title: "Academics", url: "/admin/academics", icon: GraduationCap },
     { title: "Attendance", url: "/admin/attendance", icon: CalendarCheck },
@@ -26,14 +27,22 @@ const groups: Group[] = [
     { title: "Results", url: "/admin/results", icon: ClipboardList },
     { title: "Examinations", url: "/admin/examinations", icon: FileQuestion },
   ]},
+  { label: "Finance", items: [
+    { title: "Overview", url: "/admin/finance", icon: Gauge, exact: true },
+    { title: "Fees", url: "/admin/finance/fees", icon: Wallet, exact: true },
+    { title: "Transactions", url: "/admin/finance/transactions", icon: ArrowLeftRight, exact: true },
+    { title: "Journals", url: "/admin/finance/journals", icon: BookOpen, exact: true },
+    { title: "General ledger", url: "/admin/finance/ledger", icon: BookText, exact: true },
+    { title: "Trial balance", url: "/admin/finance/trial-balance", icon: Scale, exact: true },
+    { title: "Reports", url: "/admin/finance/reports", icon: FileBarChart, exact: true },
+  ]},
   { label: "Operations", items: [
     { title: "Admissions", url: "/admin/admissions", icon: UserPlus },
-    { title: "Finance", url: "/admin/finance", icon: DollarSign },
     { title: "Subscription", url: "/admin/billing", icon: ReceiptText },
     { title: "Payroll", url: "/admin/payroll", icon: Wallet },
     { title: "Staff HR", url: "/admin/hr", icon: Briefcase },
   ]},
-  { label: "School Life", items: [
+  { label: "School life", items: [
     { title: "Behavior & Health", url: "/admin/wellbeing", icon: HeartPulse },
     { title: "Transport & Hostel", url: "/admin/facilities", icon: Bus },
     { title: "Communication", url: "/admin/communication", icon: MessageSquare },
@@ -51,7 +60,8 @@ export function AdminSidebar() {
   const { open } = useSidebar();
   const { pathname } = useLocation();
   const collapsed = !open;
-  const isActive = (url: string) => (url === "/admin" ? pathname === url : pathname.startsWith(url));
+  const isActive = (item: Item) =>
+    item.exact ? pathname === item.url : pathname === item.url || pathname.startsWith(`${item.url}/`);
 
   const handleLogout = () => {
     toast.success("Logged out successfully");
@@ -98,7 +108,7 @@ export function AdminSidebar() {
               {collapsed && <div className="my-2 mx-2 border-t border-sidebar-border/60" />}
               <SidebarMenu className="gap-1">
                 {g.items.map((item) => {
-                  const active = isActive(item.url);
+                  const active = isActive(item);
                   return (
                     <SidebarMenuItem key={item.title}>
                       <SidebarMenuButton
@@ -107,7 +117,7 @@ export function AdminSidebar() {
                         isActive={active}
                         className={`h-10 rounded-xl text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground data-[active=true]:hover:bg-sidebar-primary data-[active=true]:hover:text-sidebar-primary-foreground ${collapsed ? "!size-10 !p-0 justify-center" : "px-3"}`}
                       >
-                        <NavLink to={item.url} end={item.url === "/admin"} className={`flex items-center gap-3 ${collapsed ? "justify-center" : ""} text-sm transition-colors`}>
+                        <NavLink to={item.url} end={item.exact} className={`flex items-center gap-3 ${collapsed ? "justify-center" : ""} text-sm transition-colors`}>
                           <item.icon className="h-5 w-5 shrink-0" />
                           {!collapsed && <span className="font-medium truncate">{item.title}</span>}
                         </NavLink>

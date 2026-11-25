@@ -17,7 +17,7 @@ import Timetable from "./pages/admin/Timetable";
 import Results from "./pages/admin/Results";
 import Examinations from "./pages/admin/Examinations";
 import Admissions from "./pages/admin/Admissions";
-import Finance from "./pages/admin/Finance";
+import FinanceModule from "./pages/admin/FinanceModule";
 import Billing from "./pages/admin/Billing";
 import Payroll from "./pages/admin/Payroll";
 import HR from "./pages/admin/HR";
@@ -58,7 +58,8 @@ const App = () => (
               <Route path="results" element={<Results />} />
               <Route path="examinations" element={<Examinations />} />
               <Route path="admissions" element={<Admissions />} />
-              <Route path="finance" element={<Finance />} />
+              <Route path="finance" element={<FinanceModule />} />
+              <Route path="finance/:tab" element={<FinanceModule />} />
               <Route path="billing" element={<Billing />} />
               <Route path="payroll" element={<Payroll />} />
               <Route path="hr" element={<HR />} />
