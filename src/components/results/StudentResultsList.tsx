@@ -186,7 +186,7 @@ export const StudentResultsList = ({ classId, termId, className, term }: Student
         <StudentResultCard
           student={selectedStudent}
           term={term}
-          session="2024/2025"
+          session="2025/2026"
           {...generateMockResults(selectedStudent.id, selectedStudent.isPaid)}
           isPaid={selectedStudent.isPaid}
           onClose={() => setSelectedStudent(null)}

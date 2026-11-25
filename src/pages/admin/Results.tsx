@@ -28,9 +28,9 @@ const Results = () => {
 
   // Mock data for terms
   const terms = [
-    { id: "1", name: "First Term 2024/2025" },
-    { id: "2", name: "Second Term 2024/2025" },
-    { id: "3", name: "Third Term 2024/2025" },
+    { id: "1", name: "First Term 2025/2026" },
+    { id: "2", name: "Second Term 2025/2026" },
+    { id: "3", name: "Third Term 2025/2026" },
   ];
 
   const studentCount = 5; // Mock student count
