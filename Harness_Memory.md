@@ -30,8 +30,8 @@ The current build is frontend/demo-led; the Lovable backend was deferred.
 - **Repo:** `C:\Harness\academica` — branch `main`, remote
   `git@github.com-personal:baanuwasiu/academica.git`.
 - **Last feature commit:** `e43dd1a Finance module: double-entry books for the school`.
-- **Git state at handoff:** `main` tracking `origin/main`; untracked
-  `tools/prod-finance.mjs`.
+- **Git state:** clean, tracking `origin/main`. The production-finance check was moved
+  to `C:\Harness\work\academica\prod-finance.mjs`.
 - **Demo/brand:** AMIS edition; finance-led for the AMIS Group discussion.
 
 ## Where we left off
@@ -39,9 +39,10 @@ The current build is frontend/demo-led; the Lovable backend was deferred.
 The latest work replaced the old single-page finance view with a double-entry finance
 module and updated the dashboard, payroll and admin navigation to use it.
 
-A production-build finance check was added at `tools/prod-finance.mjs`, but it is still
-untracked. The audit pack is in `audit/`; its README records the assessment state and
-the later finance rebuild.
+A production-build finance check was added at
+`C:\Harness\work\academica\prod-finance.mjs` (importing the tracked `tools/cdp.mjs`).
+The audit pack is in `audit/`; its README records the assessment state and the later
+finance rebuild.
 
 ## Recent changes
 
@@ -85,7 +86,7 @@ tooling remains in `tools/` and assessment scripts remain in `audit/`.
 
 ## Next actions
 
-- [ ] Decide whether to commit `tools/prod-finance.mjs` or fold it into the QA harness.
+- [ ] Decide whether to fold the production-finance check into the tracked QA harness.
 - [ ] Verify the finance module production build and flows end to end.
 - [ ] Work the 40-item remediation backlog in `audit/Academica-Fix-Backlog.xlsx` when
       the hardening sprint starts.
