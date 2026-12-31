@@ -29,7 +29,7 @@ The current build is frontend/demo-led; the Lovable backend was deferred.
 - **Updated:** 2026-12-31
 - **Repo:** `C:\Harness\academica` — branch `main`, remote
   `git@github.com-personal:baanuwasiu/academica.git`.
-- **Last commit:** `e43dd1a Finance module: double-entry books for the school`.
+- **Last feature commit:** `e43dd1a Finance module: double-entry books for the school`.
 - **Git state at handoff:** `main` tracking `origin/main`; untracked
   `tools/prod-finance.mjs`.
 - **Demo/brand:** AMIS edition; finance-led for the AMIS Group discussion.
