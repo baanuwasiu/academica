@@ -7,7 +7,7 @@ import path from "node:path";
 
 const CHROME = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 
-export async function launch({ port = 9444, profile = "C:\\Harness\\.chrome-academica" } = {}) {
+export async function launch({ port = 9444, profile = "C:\\Harness\\work\\academica\\chrome-profile" } = {}) {
   fs.rmSync(profile, { recursive: true, force: true });
   fs.mkdirSync(profile, { recursive: true });
   const chrome = spawn(CHROME, [
